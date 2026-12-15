@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Information Form</title>
+  <link rel="stylesheet" href="college.css">
+</head>
+<body>
+  <main class="page">
+    <div class="accent-bar"></div>
+
+    <section class="form-card form-header-card">
+      <h1>College Information Form</h1>
+      <p>Please provide your personal and academic details accurately.</p>
+      <span class="required-note">* Indicates required question</span>
+    </section>
+
+    <form id="myForm">
+      <section class="form-card">
+        <label for="name">Full name <span>*</span></label>
+        <input id="name" type="text" name="Name" placeholder="Your answer" autocomplete="name" required>
+      </section>
+
+      <section class="form-card">
+        <label for="email">Email address <span>*</span></label>
+        <input id="email" type="email" name="Email" placeholder="Your answer" autocomplete="email" required>
+      </section>
+
+      <section class="form-card">
+        <label for="phone">Mobile number <span>*</span></label>
+        <input id="phone" type="tel" name="Phone" placeholder="Your answer" autocomplete="tel" required>
+      </section>
+
+      <section class="form-card">
+        <label for="college">College / University name <span>*</span></label>
+        <input id="college" type="text" name="College" placeholder="Your answer" required>
+      </section>
+
+      <section class="form-card">
+        <label for="course">Course <span>*</span></label>
+        <select id="course" name="Course" required>
+          <option value="" disabled selected>Choose</option>
+          <option>B.Tech / B.E.</option>
+          <option>BCA</option>
+          <option>B.Sc</option>
+          <option>B.Com</option>
+          <option>BBA</option>
+          <option>BA</option>
+          <option>M.Tech / M.E.</option>
+          <option>MCA</option>
+          <option>M.Sc</option>
+          <option>MBA</option>
+          <option>Other</option>
+        </select>
+      </section>
+
+      <section class="form-card">
+        <label for="year">Current year <span>*</span></label>
+        <select id="year" name="Year" required>
+          <option value="" disabled selected>Choose</option>
+          <option>1st Year</option>
+          <option>2nd Year</option>
+          <option>3rd Year</option>
+          <option>4th Year</option>
+          <option>Postgraduate</option>
+        </select>
+      </section>
+
+      <section class="form-card">
+        <label for="roll">Roll number / Enrollment number</label>
+        <input id="roll" type="text" name="Roll Number" placeholder="Your answer">
+      </section>
+
+      <section class="form-card">
+        <label for="message">Additional information</label>
+        <textarea id="message" name="Message" placeholder="Your answer"></textarea>
+      </section>
+
+      <div class="form-actions">
+        <button type="submit" id="submitBtn">Submit</button>
+        <button type="reset" class="clear-button">Clear form</button>
+      </div>
+
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <footer class="form-footer">
+      <span>Never submit passwords through this form.</span>
+    </footer>
+  </main>
+
+  <script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxFk93lhTsU2agOqbJ8I0ZJo_ppi52heWTMfMxX8dGZJHY1o2iy50SNR132FQiuwAhOeA/exec';
+    const form = document.getElementById('myForm');
+    const statusText = document.getElementById('status');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+      statusText.className = '';
+      statusText.textContent = 'Saving your information...';
+
+      fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+        .then(() => {
+          statusText.className = 'success';
+          statusText.textContent = 'Your response has been recorded.';
+          form.reset();
+        })
+        .catch(error => {
+          statusText.className = 'error';
+          statusText.textContent = 'Your response could not be submitted.';
+          console.error('Error!', error.message);
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit';
+        });
+    });
+  </script>
+</body>
+</html>
