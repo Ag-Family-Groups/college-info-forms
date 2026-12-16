@@ -7,6 +7,48 @@
   <link rel="stylesheet" href="college.css">
 </head>
 <body>
+
+   <!-- Countdown Element -->
+  <div class="countdown-box">
+    <span class="countdown-label">Ends in:</span>
+    <span id="timer">00d 00h 00m 00s</span>
+  </div>
+
+  <script>
+    // Set your target date and time here
+    const targetDate = new Date("December 20, 2026 10:00:00").getTime();
+
+    const timerElement = document.getElementById("timer");
+
+    const countdown = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        clearInterval(countdown);
+        timerElement.innerText = "EXPIRED";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      // Pad single digits with a leading zero
+      const d = String(days).padStart(2, '0');
+      const h = String(hours).padStart(2, '0');
+      const m = String(minutes).padStart(2, '0');
+      const s = String(seconds).padStart(2, '0');
+
+      timerElement.innerText = `${d}d ${h}h ${m}m ${s}s`;
+    }, 1000);
+  </script>
+
+
+
+
+  
   <main class="page">
     <div class="accent-bar"></div>
 
