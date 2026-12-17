@@ -52,7 +52,7 @@ body {
 }
 
 .form-header-card h1 {
-  margin: 20px 0 10px;
+  margin: 10px 0 12px;
   font-size: 32px;
   line-height: 1.25;
   font-weight: 500;
@@ -192,6 +192,23 @@ button:disabled {
   color: #d93025;
 }
 
+.confirmation-card p {
+  margin: 0 0 24px;
+  font-size: 16px;
+}
+
+.another-response-button {
+  width: auto;
+  padding: 0 8px;
+  background: transparent;
+  color: var(--purple);
+}
+
+.another-response-button:hover {
+  background: #eee8f7;
+  box-shadow: none;
+}
+
 .form-footer {
   margin-top: 18px;
   color: #777;
@@ -213,6 +230,7 @@ button:disabled {
     font-size: 25px;
   }
 }
+
 
     /* Top-right compact countdown box */
     .countdown-box {
