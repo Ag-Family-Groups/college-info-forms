@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oxford Business College Patna</title>
+  <link rel="icon" href="college.png" type="image/png">
   <link rel="stylesheet" href="college.css">
 </head>
 <body>
-
+   
    <!-- Countdown Element -->
   <div class="countdown-box">
     <span class="countdown-label">Start in:</span>
@@ -16,7 +17,7 @@
 
   <script>
     // Set your target date and time here
-    const targetDate = new Date("December 20, 2026 12:00:00").getTime();
+    const targetDate = new Date("December 20, 2026 10:00:00").getTime();
 
     const timerElement = document.getElementById("timer");
 
@@ -45,9 +46,10 @@
     }, 1000);
   </script>
 
-
-
-
+   
+   
+   
+  
   
   <main class="page">
     <div class="accent-bar"></div>
@@ -55,7 +57,7 @@
     <section class="form-card form-header-card">
       <h1>Oxford Business College Info Form</h1>
       <p>Please provide your Sports and academic details accurately.</p>
-      <h2>All Sports Players Start In 20 Dec</h2>
+       <h2>All Sports Players Start In 20 Dec</h2>
       <span class="required-note">* Indicates required question</span>
     </section>
 
@@ -128,6 +130,11 @@
       <p id="status" role="status" aria-live="polite"></p>
     </form>
 
+    <section id="confirmation" class="form-card confirmation-card" hidden role="status" aria-live="polite">
+      <p>Your response has been recorded.</p>
+      <button type="button" id="anotherResponse" class="another-response-button">Submit another response</button>
+    </section>
+
     <footer class="form-footer">
       <span>Never submit passwords through this form.</span>
     </footer>
@@ -138,6 +145,8 @@
     const form = document.getElementById('myForm');
     const statusText = document.getElementById('status');
     const submitBtn = document.getElementById('submitBtn');
+    const confirmation = document.getElementById('confirmation');
+    const anotherResponseBtn = document.getElementById('anotherResponse');
 
     form.addEventListener('submit', e => {
       e.preventDefault();
@@ -148,9 +157,9 @@
 
       fetch(scriptURL, { method: 'POST', body: new FormData(form) })
         .then(() => {
-          statusText.className = 'success';
-          statusText.textContent = 'Your response has been recorded.';
           form.reset();
+          form.hidden = true;
+          confirmation.hidden = false;
         })
         .catch(error => {
           statusText.className = 'error';
@@ -161,6 +170,12 @@
           submitBtn.disabled = false;
           submitBtn.textContent = 'Submit';
         });
+    });
+
+    anotherResponseBtn.addEventListener('click', () => {
+      confirmation.hidden = true;
+      form.hidden = false;
+      document.getElementById('name').focus();
     });
   </script>
 </body>
